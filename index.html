@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madhu Yadav | Physical Design</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: auto; padding: 20px; }
+    #projects a { display: block; font-weight: bold; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Madhu Yadav</h1>
+  <p>Aspiring Physical Design Engineer</p>
+
+  <h2>My Projects</h2>
+  <div id="projects">Loading…</div>
+
+  <script>
+    const box = document.getElementById("projects");
+    fetch("https://api.github.com/users/madhuyadav614/repos?sort=updated&per_page=100")
+      .then(res => {
+        if (!res.ok) throw new Error(res.status);
+        return res.json();
+      })
+      .then(repos => {
+        box.textContent = "";
+        repos.filter(r => !r.fork).forEach(r => {
+          const link = document.createElement("a");
+          link.href = r.html_url;
+          link.textContent = r.name;
+          const desc = document.createElement("p");
+          desc.textContent = r.description || "";
+          box.append(link, desc);
+        });
+      })
+      .catch(() => {
+        box.textContent = "Couldn't load projects. See my GitHub.";
+      });
+  </script>
+</body>
+</html>
