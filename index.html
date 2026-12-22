@@ -5,16 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Madhu Yadav | Physical Design</title>
   <style>
-    body { font-family: sans-serif; max-width: 700px; margin: auto; padding: 20px; }
-    #projects a { display: block; font-weight: bold; margin-top: 16px; }
+    body { margin: 0; font-family: sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+    header, section { max-width: 800px; margin: auto; padding: 40px 20px; }
+    h1 { font-size: 3rem; margin: 0; }
+    h2, a { color: #38bdf8; }
+    .card { background: #1e293b; padding: 16px 20px; border-radius: 10px; margin-bottom: 14px; }
+    .card a { font-weight: bold; text-decoration: none; }
   </style>
 </head>
 <body>
-  <h1>Madhu Yadav</h1>
-  <p>Aspiring Physical Design Engineer</p>
+  <header>
+    <h1>Madhu Yadav</h1>
+    <p>Aspiring Physical Design Engineer</p>
+    <a href="https://github.com/madhuyadav614">GitHub</a>
+  </header>
 
-  <h2>My Projects</h2>
-  <div id="projects">Loading…</div>
+  <section>
+    <h2>About Me</h2>
+    <p>I am training in VLSI Physical Design at ChipXpert and documenting what I learn.</p>
+  </section>
+
+  <section>
+    <h2>My Projects</h2>
+    <div id="projects">Loading…</div>
+  </section>
 
   <script>
     const box = document.getElementById("projects");
@@ -24,14 +38,18 @@
         return res.json();
       })
       .then(repos => {
-        box.textContent = "";
-        repos.filter(r => !r.fork).forEach(r => {
+        const list = repos.filter(r => !r.fork && r.name !== "madhuyadav614.github.io");
+        box.textContent = list.length ? "" : "Projects coming soon.";
+        list.forEach(r => {
+          const card = document.createElement("div");
+          card.className = "card";
           const link = document.createElement("a");
           link.href = r.html_url;
           link.textContent = r.name;
           const desc = document.createElement("p");
           desc.textContent = r.description || "";
-          box.append(link, desc);
+          card.append(link, desc);
+          box.append(card);
         });
       })
       .catch(() => {
